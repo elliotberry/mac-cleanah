@@ -1,9 +1,8 @@
 {
   "name": "mac-cleanah",
-  "version": "1.0.0",
+  "version": "0.0.2",
   "description": "Mac cleanup utility (Node.js port).",
-  "license": "ISC",
-  "author": "",
+  "license": "The Unlicense",
   "type": "module",
   "main": "index.js",
   "bin": {
