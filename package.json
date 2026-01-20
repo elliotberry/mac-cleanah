@@ -14,10 +14,10 @@
   "dependencies": {
     "chalk": "^5.6.2",
     "check-disk-space": "^3.4.0",
-    "commander": "^14.0.2",
     "execa": "^9.6.1",
     "fast-glob": "^3.3.3",
-    "which": "^6.0.0"
+    "which": "^6.0.0",
+    "yargs": "^18.0.0"
   },
   "engines": {
     "node": ">=18"

@@ -3,22 +3,37 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
-import { program } from 'commander';
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 import { Chalk } from 'chalk';
 import fg from 'fast-glob';
 import { execa } from 'execa';
 import checkDiskSpace from 'check-disk-space';
 import which from 'which';
 
-program
-  .name('mac-cleanah')
-  .description('Mac cleanup utility (Node.js port of fwartner/mac-cleanup)')
-  .option('-u, --update', 'Run brew update/upgrade before cleanup', false)
-  .option('-v, --verbose', 'Print verbose logs', false)
-  .option('--no-color', 'Disable colored output');
-
-program.parse(process.argv);
-const options = program.opts();
+const options = yargs(hideBin(process.argv))
+  .scriptName('mac-cleanah')
+  .usage('$0 [options]')
+  .option('update', {
+    alias: 'u',
+    type: 'boolean',
+    default: false,
+    describe: 'Run brew update/upgrade before cleanup'
+  })
+  .option('verbose', {
+    alias: 'v',
+    type: 'boolean',
+    default: false,
+    describe: 'Print verbose logs'
+  })
+  .option('color', {
+    type: 'boolean',
+    default: true,
+    describe: 'Enable colored output'
+  })
+  .help()
+  .strict()
+  .parseSync();
 const chalk = new Chalk({ level: options.color === false ? 0 : 3 });
 
 const log = (...args) => console.log(...args);
