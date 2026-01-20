@@ -328,6 +328,12 @@ async function main() {
   );
 
   await deletePatterns(
+    'Clearing Temporary Folders',
+    ['/private/var/tmp/*', '/private/tmp/*'],
+    { useSudo: true }
+  );
+
+  await deletePatterns(
     'Clearing System Log Files',
     [
       '/private/var/log/asl/*.asl',
@@ -339,6 +345,8 @@ async function main() {
     ],
     { useSudo: true }
   );
+
+  await deletePatterns('Clearing User Diagnostic Reports', ['~/Library/Logs/DiagnosticReports/*']);
 
   await deletePatterns('Clearing Mail logs', [
     '~/Library/Containers/com.apple.mail/Data/Library/Logs/Mail/*'
@@ -352,8 +360,45 @@ async function main() {
     '~/Library/Application Support/Adobe/Common/Media Cache Files/*'
   ]);
 
+  await deletePatterns('Clearing Safari/WebKit cache files', [
+    '~/Library/Caches/com.apple.Safari/*',
+    '~/Library/Caches/com.apple.WebKit.Networking/*',
+    '~/Library/Caches/com.apple.WebKit.WebContent/*'
+  ]);
+
   await deletePatterns('Clearing Google Chrome cache files', [
-    '~/Library/Application Support/Google/Chrome/Default/Application Cache/*'
+    '~/Library/Application Support/Google/Chrome/Default/Application Cache/*',
+    '~/Library/Application Support/Google/Chrome/Default/Cache/*',
+    '~/Library/Application Support/Google/Chrome/Default/Code Cache/*',
+    '~/Library/Application Support/Google/Chrome/Default/GPUCache/*',
+    '~/Library/Application Support/Google/Chrome/Default/Service Worker/CacheStorage/*'
+  ]);
+
+  await deletePatterns('Clearing VS Code cache files', [
+    '~/Library/Application Support/Code/Cache/*',
+    '~/Library/Application Support/Code/CachedData/*',
+    '~/Library/Application Support/Code/Service Worker/CacheStorage/*',
+    '~/Library/Application Support/Code/GPUCache/*'
+  ]);
+
+  await deletePatterns('Clearing Slack cache files', [
+    '~/Library/Application Support/Slack/Cache/*',
+    '~/Library/Application Support/Slack/Code Cache/*',
+    '~/Library/Application Support/Slack/Service Worker/CacheStorage/*',
+    '~/Library/Application Support/Slack/GPUCache/*'
+  ]);
+
+  await deletePatterns('Clearing Discord cache files', [
+    '~/Library/Application Support/discord/Cache/*',
+    '~/Library/Application Support/discord/Code Cache/*',
+    '~/Library/Application Support/discord/GPUCache/*',
+    '~/Library/Application Support/discord/Service Worker/CacheStorage/*'
+  ]);
+
+  await deletePatterns('Clearing Zoom cache files', [
+    '~/Library/Application Support/zoom.us/Cache/*',
+    '~/Library/Application Support/zoom.us/data/Cache/*',
+    '~/Library/Application Support/zoom.us/GPUCache/*'
   ]);
 
   await deletePatterns('Cleaning up iOS Applications', [
@@ -370,6 +415,13 @@ async function main() {
     '~/Library/Developer/Xcode/iOS Device Logs/*'
   ]);
 
+  await deletePatterns('Cleaning up Xcode caches and device support', [
+    '~/Library/Developer/Xcode/iOS DeviceSupport/*',
+    '~/Library/Caches/com.apple.dt.Xcode/*',
+    '~/Library/Developer/Xcode/DocumentationCache/*',
+    '~/Library/Developer/CoreSimulator/Caches/*'
+  ]);
+
   await simulatorCleanup();
 
   await deletePatterns('Cleaning up Gradle cache', ['~/.gradle/caches/**']);
@@ -379,6 +431,8 @@ async function main() {
   await driveFsCleanup();
 
   await composerCleanup();
+
+  await deletePatterns('Clearing pip cache', ['~/Library/Caches/pip/*', '~/.cache/pip/*']);
 
   await deletePatterns('Clearing Steam Cache, Log, and Temp Files', [
     '~/Library/Application Support/Steam/appcache',
@@ -429,13 +483,27 @@ async function main() {
     ]);
   }
 
+  await deletePatterns('Clearing node-gyp and npm logs', [
+    '~/.cache/node-gyp/*',
+    '~/.npm/_logs/*'
+  ]);
+
   await npmCleanup();
 
   await yarnCleanup();
 
+  await deletePatterns('Clearing CocoaPods cache directory', ['~/Library/Caches/CocoaPods/*']);
+
   await cocoapodsCleanup();
 
   await teamsCleanup();
+
+  await deletePatterns('Clearing Quick Look and icon cache', [
+    '~/Library/Caches/com.apple.QuickLook.thumbnailcache',
+    '~/Library/Caches/com.apple.iconservices.store'
+  ]);
+
+  await deletePatterns('Clearing Homebrew user cache', ['~/Library/Caches/Homebrew/*']);
 
   await dnsAndMemoryCleanup();
 
